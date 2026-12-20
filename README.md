@@ -64,16 +64,23 @@ The final weights (`best.pt`) were tested on a **new video captured by the group
 
 | Item | Result |
 |---|---|
-| Test video | |
+| Test video | A short outdoor clip of a person climbing a ladder leaning against a wall |
 | Frames processed | 118 |
-| Person detections | |
-| Ladder detections | |
-| Average confidence | |
+| Frames with a Person detected | 96 (81%) |
+| Frames with a Ladder detected | 15 (13%) |
+| Frames with both | 7 |
+| Frames with no detection | 14 (12%) |
 | Inference time | about 9-21 ms per frame |
 
 **Observations:**
+- The Person class was detected in most frames (96 of 118), usually while the person was climbing, with clear bounding boxes and confidence scores.
+- The Ladder class was detected in only 15 frames, even though the ladder was visible in the whole video. Only 7 frames had both classes detected together.
+- In 8 frames only the Ladder was detected and the Person was missed, and 14 frames had no detection at all, including frames where both the person and the ladder were clearly visible.
 
 **Limitations:**
+- The model was much less reliable on the ladder in this video than on the validation set (ladder recall of 0.931). The ladder here leans steeply against a wall, has thin rails, and is partly covered by the person, which looks different from many training images.
+- Detections flickered between consecutive frames, so a tracker or a lower confidence threshold could make results more stable. We did not test this.
+- The model was tested on only one short video, so these results do not show how it performs in other lighting, distances, or camera angles.
 
 ## How to Run the Notebook
 
